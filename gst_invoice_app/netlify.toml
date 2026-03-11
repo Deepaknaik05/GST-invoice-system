@@ -1,0 +1,4 @@
+[build]
+  base = "gst_invoice_app"
+  command = "npm run build"
+  publish = "dist"
