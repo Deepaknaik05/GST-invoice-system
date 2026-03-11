@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="invoice">
+
+<!-- Header Section -->
+<div class="invoice-header">
+    <div class="invoice-logo">D-TECH</div>
+    <div class="invoice-meta">
+        <span class="invoice-label">Tax Invoice</span>
+        <span class="invoice-number">Invoice #{{data.order_id}}</span>
+    </div>
+</div>
+
+<!-- Receiver/Shipping Address - Top -->
+<div class="address-section">
+    <div class="address-block ship-to">
+        <h4><span class="badge badge-primary">Ship To</span></h4>
+        <p class="recipient-name">{{data.receiver_name}}</p>
+        <p>{{data.address}}</p>
+        <p>Phone: {{data.phone}}</p>
+        <p>Email: {{data.email}}</p>
+    </div>
+    <div class="address-block order-details">
+        <h4><span class="badge badge-primary">Order Details</span></h4>
+        <p><strong>Order ID:</strong> {{data.order_id}}</p>
+        <p><strong>Order Date:</strong> <span id="orderDate"></span></p>
+        <p><strong>Invoice Date:</strong> <span id="invoiceDate"></span></p>
+    </div>
+</div>
+
+<!-- Order Info Bar -->
+<div class="order-bar">
+    <div class="bar-item">
+        <span class="bar-label">Product ID</span>
+        <span class="bar-value">{{data.product_id}}</span>
+    </div>
+    <div class="bar-item">
+        <span class="bar-label">Product</span>
+        <span class="bar-value">{{data.product_name}}</span>
+    </div>
+</div>
+
+<!-- Product Table -->
+<table class="product-table">
+<thead>
+<tr>
+    <th>Description</th>
+    <th>HSN Code</th>
+    <th>Qty</th>
+    <th>Unit Price</th>
+    <th>Taxable Value</th>
+    <th>GST Rate</th>
+    <th>GST Amount</th>
+    <th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>
+        <strong>{{data.product_name}}</strong><br>
+        <span class="text-muted">Product ID: {{data.product_id}}</span>
+    </td>
+    <td>998314</td>
+    <td>1</td>
+    <td>₹{{data.amount}}</td>
+    <td>₹{{data.amount}}</td>
+    <td>{{data.gst_rate}}%</td>
+    <td>₹{{data.gst_amount}}</td>
+    <td><strong>₹{{data.total}}</strong></td>
+</tr>
+</tbody>
+</table>
+
+<!-- GST Breakdown -->
+<div class="gst-breakdown">
+    <h4>Tax Breakdown</h4>
+    <table>
+        <tr>
+            <td>Taxable Amount</td>
+            <td>₹{{data.amount}}</td>
+        </tr>
+        <tr>
+            <td>CGST ({{data.gst_rate}}/2 %)</td>
+            <td>₹{{data.cgst}}</td>
+        </tr>
+        <tr>
+            <td>SGST ({{data.gst_rate}}/2 %)</td>
+            <td>₹{{data.sgst}}</td>
+        </tr>
+        <tr>
+            <td>Total GST</td>
+            <td>₹{{data.gst_amount}}</td>
+        </tr>
+        <tr class="total-row">
+            <td><strong>Grand Total</strong></td>
+            <td><strong>₹{{data.total}}</strong></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Owner/Seller Information - Bottom -->
+<div class="seller-section">
+    <div class="seller-info">
+        <h4>Sold By</h4>
+        <p><strong>{{owner.company_name}}</strong></p>
+        <p>{{owner.billing_address}}</p>
+        <p>GSTIN: {{owner.gstin}}</p>
+    </div>
+    <div class="product-info">
+        <h4>Product Details</h4>
+        <p><strong>Service:</strong> {{owner.product_name}}</p>
+        <p><strong>Service ID:</strong> {{owner.product_id}}</p>
+    </div>
+</div>
+
+<!-- Terms and Conditions -->
+<div class="terms">
+    <p><strong>Terms & Conditions:</strong></p>
+    <ul>
+        <li>GST is applicable as per government regulations</li>
+        <li>This is a computer-generated invoice</li>
+        <li>Subject to Bengaluru jurisdiction</li>
+    </ul>
+</div>
+
+<!-- Action Buttons -->
+<div class="buttons">
+<button onclick="window.print()">Print Invoice</button>
+<button onclick="downloadInvoice()">Download</button>
+</div>
+
+</div>
+
+<script>
+// Set current date
+const today = new Date();
+const options = { year: 'numeric', month: 'long', day: 'numeric' };
+document.getElementById('orderDate').textContent = today.toLocaleDateString('en-IN', options);
+document.getElementById('invoiceDate').textContent = today.toLocaleDateString('en-IN', options);
+
+function downloadInvoice(){
+    var invoiceContent = document.querySelector('.invoice').innerHTML;
+    var a = document.createElement("a");
+    a.href = "data:text/html;charset=utf-8," + encodeURIComponent('<!DOCTYPE html><html><head><title>Invoice</title><link rel="stylesheet" href="/static/style.css"></head><body>' + invoiceContent + '</body></html>');
+    a.download = "invoice_{{data.order_id}}.html";
+    a.click();
+}
+</script>
+
+</body>
+</html>
